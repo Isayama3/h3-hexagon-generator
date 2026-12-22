@@ -189,8 +189,12 @@ def build_parser():
                    help="countries by ISO A2/A3 code or English name")
     sub.add_parser("cities", parents=[common, area], help="city boundaries by name")
 
-    geo = sub.add_parser("geojson", parents=[common, area], help="any GeoJSON FeatureCollection")
-    geo.add_argument("source", type=Path, help="path to a GeoJSON file")
+    # A parent parser, so that the file comes before the names on the command line.
+    source = argparse.ArgumentParser(add_help=False)
+    source.add_argument("source", type=Path, help="path to a GeoJSON file")
+
+    geo = sub.add_parser("geojson", parents=[common, source, area],
+                         help="any GeoJSON FeatureCollection")
     geo.add_argument("--key", action="append", default=None,
                      help="feature property to match names against (repeatable). Default: name")
 

@@ -133,11 +133,21 @@ docker build -t hexgen .
 docker run --rm -v "$PWD/output:/app/output" hexgen countries MV -r 5
 ```
 
+## Tests
+
+```bash
+pip install -r requirements-dev.txt
+pytest
+```
+
+GitHub Actions runs the tests on Python 3.9 and 3.12 on every push.
+
 ## Project layout
 
 ```
 hexgen.py           # the CLI
 index.html          # map viewer (Leaflet + OpenStreetMap)
+tests/              # pytest tests for the commands and output formats
 data/
   countries.geojson # 255 country outlines (ADMIN, ISO_A3, ISO_A2)
   cities.geojson    # ~34k city outlines (NAME)
