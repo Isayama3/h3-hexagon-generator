@@ -2,6 +2,8 @@
 
 Generate [H3](https://h3geo.org/) hexagon polygons that cover a country, a city, any GeoJSON area, or the area around a point, and preview them on a map.
 
+![Egypt covered with H3 hexagons at resolution 4, in the map viewer](docs/map.png)
+
 ![H3 v4](https://img.shields.io/badge/H3-v4-blue) ![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue) ![MIT license](https://img.shields.io/badge/license-MIT-green)
 
 Use it for delivery or service zones, coverage maps, spatial aggregation, or anywhere you need a hexagon grid over a real place.
